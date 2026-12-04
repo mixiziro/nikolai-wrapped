@@ -1,0 +1,8 @@
+node_modules
+dist
+*.local
+
+# сырые экспорты Telegram — личные данные, не коммитить
+demo-export
+ChatExport*
+result.json
