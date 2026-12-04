@@ -1,0 +1,137 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Ночь перед днём святого Николая: индиго, свечное золото,
+   розовый для неё и холодный голубой для тебя (цвета проверены на дальтонизм). */
+:root {
+  --radius: 0.875rem;
+  --background: #100e2b;
+  --foreground: #f4eee3;
+  --card: #1a1740;
+  --card-foreground: #f4eee3;
+  --popover: #1a1740;
+  --popover-foreground: #f4eee3;
+  --primary: #f3c677;
+  --primary-foreground: #1f1608;
+  --secondary: #26225a;
+  --secondary-foreground: #f4eee3;
+  --muted: #1e1b47;
+  --muted-foreground: #aaa8cf;
+  --accent: #2d2866;
+  --accent-foreground: #f4eee3;
+  --destructive: #ef6b6b;
+  --border: #ffffff1f;
+  --input: #ffffff26;
+  --ring: #f3c677;
+  --her: #f2698a;
+  --me: #36a5da;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-her: var(--her);
+  --color-me: var(--me);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: "Onest", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Yeseva One", Georgia, serif;
+  --font-hand: "Marck Script", "Segoe Script", cursive;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-image:
+      radial-gradient(900px 500px at 12% -8%, rgba(242, 105, 138, 0.1), transparent 60%),
+      radial-gradient(900px 600px at 105% 12%, rgba(54, 165, 218, 0.09), transparent 60%),
+      radial-gradient(700px 400px at 50% 110%, rgba(243, 198, 119, 0.1), transparent 70%);
+    background-attachment: fixed;
+  }
+  ::selection {
+    background: rgba(243, 198, 119, 0.35);
+  }
+}
+
+/* ——— свеча ——— */
+@keyframes flicker {
+  0%, 100% { transform: scale(1, 1) rotate(0deg); }
+  25% { transform: scale(0.97, 1.05) rotate(-1.5deg); }
+  55% { transform: scale(1.03, 0.97) rotate(1deg); }
+  80% { transform: scale(0.98, 1.03) rotate(-0.5deg); }
+}
+.flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flicker 2.6s ease-in-out infinite;
+}
+
+/* ——— пузыри чата появляются по очереди ——— */
+@keyframes bubble-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+.bubble-in {
+  animation: bubble-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* ——— россыпь звёзд при открытии письма ——— */
+@keyframes burst {
+  from { opacity: 1; transform: translate(-50%, -50%) scale(0.4); }
+  to {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1);
+  }
+}
+.burst-p {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  pointer-events: none;
+  color: var(--primary);
+  animation: burst var(--t) ease-out forwards;
+}
+
+@keyframes nudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+.nudge {
+  animation: nudge 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .flame, .nudge, .bubble-in, .burst-p {
+    animation: none !important;
+  }
+  .burst-p { display: none; }
+}
