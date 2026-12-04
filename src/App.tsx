@@ -30,7 +30,7 @@ function ScrollProgress() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   return (
-    <div aria-hidden className="fixed inset-x-0 top-0 z-40 h-[3px] bg-transparent">
+    <div aria-hidden className="fixed inset-x-0 top-0 z-40 h-0.75 bg-transparent">
       <div className="h-full origin-left bg-primary" style={{ transform: `scaleX(${p})` }} />
     </div>
   );

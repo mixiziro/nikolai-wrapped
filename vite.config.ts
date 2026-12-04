@@ -4,7 +4,6 @@ import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath, URL } from "node:url";
 
 export default defineConfig({
-  // относительные пути: сайт работает из любой папки хостинга
   base: "./",
   plugins: [react(), tailwindcss()],
   resolve: {
